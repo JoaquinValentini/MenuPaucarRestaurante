@@ -1,25 +1,6 @@
 {
   "products": [
     {
-      "id": "medialunas",
-      "title": "Medialunas 2",
-      "desc": "",
-      "note": "",
-      "img": "imagenes/medialunas.png",
-      "price": 5000,
-      "en": {
-        "title": "Croissants",
-        "desc": "",
-        "note": ""
-      },
-      "pt": {
-        "title": "Croissants",
-        "desc": "",
-        "note": ""
-      },
-      "available": true
-    },
-    {
       "id": "tostadas",
       "title": "Tostadas",
       "desc": "",
@@ -33,6 +14,25 @@
       },
       "pt": {
         "title": "Torradas",
+        "desc": "",
+        "note": ""
+      },
+      "available": true
+    },
+    {
+      "id": "medialunas",
+      "title": "Medialunas 2",
+      "desc": "",
+      "note": "",
+      "img": "imagenes/medialunas.png",
+      "price": 5000,
+      "en": {
+        "title": "Croissants",
+        "desc": "",
+        "note": ""
+      },
+      "pt": {
+        "title": "Croissants",
         "desc": "",
         "note": ""
       },
