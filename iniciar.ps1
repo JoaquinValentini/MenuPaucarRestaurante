@@ -50,6 +50,23 @@ if (-not $runtime) {
   exit 1
 }
 
+# Traer la última versión desde GitHub antes de iniciar (solo avance rápido, nunca sobrescribe cambios locales).
+if (Get-Command git -ErrorAction SilentlyContinue) {
+  Write-Host 'Buscando actualizaciones en GitHub...'
+  # git escribe su progreso en stderr; con 'Stop' PowerShell 5.1 lo trataría como error.
+  $previousPreference = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  $pullOutput = & git -C $project pull --ff-only origin main 2>&1 | Out-String
+  $pullOk = ($LASTEXITCODE -eq 0)
+  $ErrorActionPreference = $previousPreference
+  if ($pullOk) {
+    Write-Host 'Proyecto actualizado.' -ForegroundColor Green
+  } else {
+    Write-Host 'No se pudo actualizar desde GitHub (sin conexión o hay cambios locales). Se inicia con la versión actual.' -ForegroundColor Yellow
+    Write-Host $pullOutput
+  }
+}
+
 # Instalar dependencias si hace falta.
 $requirements = Join-Path $project 'requirements.txt'
 if (Test-Path -LiteralPath $requirements) {
