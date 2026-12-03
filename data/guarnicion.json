@@ -3,7 +3,7 @@
     {
       "id": "papas fritas",
       "title": "Papas fritas",
-      "desc": "",
+      "desc": "porción chica",
       "note": "",
       "img": "imagenes/papas fritas.png",
       "price": "",
@@ -22,7 +22,7 @@
     {
       "id": "arroz al vapor",
       "title": "Arroz al vapor",
-      "desc": "",
+      "desc": "porción chica",
       "note": "",
       "img": "imagenes/arroz.png",
       "price": "",
@@ -40,8 +40,8 @@
     },
     {
       "id": "ensalada mixta",
-      "title": "Ensalada mixta",
-      "desc": "",
+      "title": "Ensalada",
+      "desc": "porción chica ",
       "note": "",
       "img": "imagenes/ensalada mixta.png",
       "price": "",
@@ -79,7 +79,7 @@
     {
       "id": "pure de calabaza",
       "title": "Puré de calabaza",
-      "desc": "",
+      "desc": "porción chica ",
       "note": "",
       "img": "imagenes/pure de calabaza.png",
       "price": "",
@@ -98,7 +98,7 @@
     {
       "id": "verduras salteadas",
       "title": "Verduras salteadas",
-      "desc": "",
+      "desc": "porción chica ",
       "note": "",
       "img": "imagenes/verduras salteadas.png",
       "price": "",
@@ -113,6 +113,17 @@
         "note": ""
       },
       "available": true
+    },
+    {
+      "id": "298ee72e-053a-4a40-88ec-12e11279dbbb",
+      "title": "Puré de Batata",
+      "desc": "",
+      "note": "",
+      "price": "",
+      "img": "imagenes/b44a423c57249bad4de03f57f5858055.jpg",
+      "available": true,
+      "en": {},
+      "pt": {}
     }
   ]
 }

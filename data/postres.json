@@ -3,10 +3,10 @@
     {
       "id": "ensalada de frutas",
       "title": "Ensalada de frutas",
-      "desc": "anaa",
-      "note": "borren esto después",
-      "img": "imagenes/ensalada de frutas.png",
-      "price": 3800,
+      "desc": "",
+      "note": "",
+      "img": "imagenes/2ee903a71c927363084d8423718bd85a.jpg",
+      "price": "",
       "en": {
         "title": "Fruit salad",
         "desc": "",
@@ -21,10 +21,10 @@
     },
     {
       "id": "flan",
-      "title": "Flan",
+      "title": "Flan casero ",
       "desc": "",
       "note": "",
-      "img": "imagenes/flan.png",
+      "img": "imagenes/9f5d3754d1bcf82e229162468ff5cf44.jpg",
       "price": "",
       "en": {
         "title": "Flan",
@@ -56,6 +56,61 @@
         "note": ""
       },
       "available": true
+    },
+    {
+      "id": "73b9d782-6aed-4c31-9977-5154454df49e",
+      "title": "Budin de pan ",
+      "desc": "",
+      "note": "",
+      "price": "",
+      "img": "imagenes/60cc7e555a763dc93fded1b1d7546a5b.jpg",
+      "available": true,
+      "en": {},
+      "pt": {}
+    },
+    {
+      "id": "0e2f804f-7540-4a30-996a-315eae766986",
+      "title": "Helado Suizo ",
+      "desc": "",
+      "note": "",
+      "price": "",
+      "img": "imagenes/043a3232a847232cb0d7f4c0972c8f6d.jpg",
+      "available": true,
+      "en": {},
+      "pt": {}
+    },
+    {
+      "id": "c95bd303-af3c-42aa-af5a-412f48e2ac62",
+      "title": "Helado Escocés ",
+      "desc": "",
+      "note": "",
+      "price": "",
+      "img": "imagenes/3d1296c04ebd05e7b62ef7a4ca781f05.jpg",
+      "available": true,
+      "en": {},
+      "pt": {}
+    },
+    {
+      "id": "eadc7c9b-4e6f-4edb-a0f6-b1fc0c53ddda",
+      "title": "Helado Crocante ",
+      "desc": "",
+      "note": "",
+      "price": "",
+      "img": "imagenes/43a41675740deed36ecd7f5caeecc657.jpg",
+      "available": true,
+      "en": {},
+      "pt": {}
+    },
+    {
+      "id": "96893fd4-c122-40df-9118-34a59b09f1ca",
+      "title": "Helado de Bocha ",
+      "desc": "Frutilla/\nCrema/\nDDL",
+      "note": "",
+      "price": "",
+      "img": "imagenes/d2ba5a8ef8ef0ff462b4fda558924b56.jpg",
+      "available": true,
+      "en": {},
+      "pt": {}
     }
   ]
 }

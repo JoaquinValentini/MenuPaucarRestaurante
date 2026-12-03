@@ -14,13 +14,13 @@
       },
       "price": "",
       "available": true,
-      "desc": " 1.75L y 500ml",
+      "desc": "600 ml \n1.25 ml \n1.75ml",
       "note": "Sin alcohol",
-      "title": "Coca Cola",
+      "title": "Coca Cola común/ zero ",
       "id": "coca cola"
     },
     {
-      "img": "imagenes/agua.png",
+      "img": "imagenes/374cf9d2c1d83334d65d48ac60209030.jpg",
       "pt": {
         "title": "Água mineral",
         "desc": "1.5L e 500ml",
@@ -33,9 +33,9 @@
       },
       "price": "",
       "available": true,
-      "desc": "1.5L y 500ml",
+      "desc": "-500 ml \n-1.5L ",
       "note": "",
-      "title": "Agua mineral",
+      "title": "Agua común / con gas ",
       "id": "agua"
     },
     {
@@ -51,14 +51,14 @@
         "note": "Non-alcoholic"
       },
       "price": "",
-      "available": true,
-      "desc": "1.75L y 500ml",
+      "available": false,
+      "desc": "600ml\n1.25ml\n1.75 ml",
       "note": "Sin alcohol",
       "title": "Coca Zero",
       "id": "coca zero"
     },
     {
-      "img": "imagenes/sprite.png",
+      "img": "imagenes/13d5c91533cc31786f36611974adf3f4.jpg",
       "pt": {
         "title": "Sprite",
         "desc": "1.75L e 500ml",
@@ -71,13 +71,13 @@
       },
       "price": "",
       "available": true,
-      "desc": "1.75L y 500ml",
+      "desc": "500 ml \n1.75L",
       "note": "Sin alcohol",
-      "title": "Sprite",
+      "title": "Sprite común / zero ",
       "id": "sprite"
     },
     {
-      "img": "imagenes/levite.png",
+      "img": "imagenes/88357ed16cffa64fde1fc57337492201.jpg",
       "pt": {
         "title": "Levité",
         "desc": "1.5L e 500ml",
@@ -90,13 +90,13 @@
       },
       "price": "",
       "available": true,
-      "desc": "1.5L y 500ml",
+      "desc": "500 ml \n 1.5L ",
       "note": "Sin alcohol",
-      "title": "Levité",
+      "title": "Agua Saborizada ",
       "id": "levite"
     },
     {
-      "img": "imagenes/agua con gas.png",
+      "img": "imagenes/780829680ba94cc0cd24d86ac97fc85e.jpg",
       "pt": {
         "title": "Água com gás",
         "desc": "500ml",
@@ -109,10 +109,54 @@
       },
       "price": "",
       "available": true,
-      "desc": "500ml",
+      "desc": "500ml\n1.5 L",
       "note": "",
-      "title": "Agua con gas",
+      "title": "Paso de los Toros ",
       "id": "agua con gas"
+    },
+    {
+      "id": "f27c7762-b78e-4d40-9efe-58c3ac801718",
+      "title": "Fanta ",
+      "desc": "500 ml\n1.75 L",
+      "note": "",
+      "price": "",
+      "img": "imagenes/db0e372d6964c000773d4eee040ae2c2.jpg",
+      "available": true,
+      "en": {},
+      "pt": {}
+    },
+    {
+      "id": "0d8ab4f4-edd5-4d54-bab1-e13b0036c98a",
+      "title": "7up",
+      "desc": "500 ml",
+      "note": "",
+      "price": "",
+      "img": "imagenes/3a94906effb9a74a9cf74801239b7b1f.jpg",
+      "available": true,
+      "en": {},
+      "pt": {}
+    },
+    {
+      "id": "77c610d0-d1d0-41b2-a610-b4d4266cc456",
+      "title": "Heineken 1L",
+      "desc": "",
+      "note": "Bien Helada ",
+      "price": "",
+      "img": "imagenes/a79c8ffd34de87936a955af9ede26b27.jpg",
+      "available": true,
+      "en": {},
+      "pt": {}
+    },
+    {
+      "id": "f51836ca-cc5d-4fff-91e4-eff28db17bde",
+      "title": "Pepsi ",
+      "desc": "500ml ",
+      "note": "",
+      "price": "",
+      "img": "imagenes/9eec0c2e1454e3c9efb51a4952aa9dab.jpg",
+      "available": true,
+      "en": {},
+      "pt": {}
     }
   ]
 }

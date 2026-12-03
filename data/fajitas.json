@@ -3,9 +3,9 @@
     {
       "id": "fajita de lomo",
       "title": "Fajita de lomo",
-      "desc": "lomo, muzzarella, zuquini, morron, cebolla, berenjena",
-      "note": "INCLUYE GUARNICIÓN",
-      "img": "imagenes/fajita de lomo.png",
+      "desc": "",
+      "note": "Incluye Guarnicion",
+      "img": "imagenes/d1efe3185745b6403607a9d1119a978d.jpg",
       "price": "",
       "en": {
         "title": "Beef Fajita",
@@ -22,8 +22,8 @@
     {
       "id": "fajita de langostinos",
       "title": "Fajita de langostinos",
-      "desc": "140 grs de langostinos",
-      "note": "",
+      "desc": "",
+      "note": "Incluye Guarnicion",
       "img": "imagenes/fajita de langostinos.png",
       "price": "",
       "en": {
@@ -42,7 +42,7 @@
       "id": "fajita de pollo",
       "title": "Fajita de pollo",
       "desc": "",
-      "note": "",
+      "note": "Incluye Guarnicion",
       "img": "imagenes/fajita de pollo.png",
       "price": "",
       "en": {
@@ -56,6 +56,17 @@
         "note": "INCLUI ACOMPANHAMENTO"
       },
       "available": true
+    },
+    {
+      "id": "5e807c5a-7839-4559-b457-0324504b7fed",
+      "title": "Fajita de Verduras ",
+      "desc": "",
+      "note": "",
+      "price": "",
+      "img": "imagenes/00bb98f6dd983d0edf8627beea9d164d.jpg",
+      "available": true,
+      "en": {},
+      "pt": {}
     }
   ]
 }
