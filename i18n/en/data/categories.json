@@ -2,19 +2,23 @@
   "categories": [
     {
       "title": "Breakfast",
-      "file": "data/desayunos.json"
+      "file": "data/desayunos.json",
+      "img": "imagenes/desayunos.png"
     },
     {
       "title": "Inputs",
-      "file": "data/entradas.json"
+      "file": "data/entradas.json",
+      "img": "imagenes/entradas.png"
     },
     {
       "title": "Drinks",
-      "file": "data/bebidas.json"
+      "file": "data/bebidas.json",
+      "img": "imagenes/bebidas.png"
     },
     {
       "title": "Wines",
-      "file": "data/vinos.json"
+      "file": "data/vinos.json",
+      "img": "imagenes/vinos.png"
     },
     {
       "title": "Dates",
@@ -55,11 +59,13 @@
           "title": "Sandwiches",
           "file": "data/sandwiches.json"
         }
-      ]
+      ],
+      "img": "imagenes/platos.png"
     },
     {
       "title": "desserts",
-      "file": "data/postres.json"
+      "file": "data/postres.json",
+      "img": "imagenes/postres.png"
     }
   ]
 }

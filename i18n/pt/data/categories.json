@@ -2,19 +2,23 @@
   "categories": [
     {
       "title": "Pequeno-almoço",
-      "file": "data/desayunos.json"
+      "file": "data/desayunos.json",
+      "img": "imagenes/desayunos.png"
     },
     {
       "title": "Entradas",
-      "file": "data/entradas.json"
+      "file": "data/entradas.json",
+      "img": "imagenes/entradas.png"
     },
     {
       "title": "Bebidas",
-      "file": "data/bebidas.json"
+      "file": "data/bebidas.json",
+      "img": "imagenes/bebidas.png"
     },
     {
       "title": "Vinhos",
-      "file": "data/vinos.json"
+      "file": "data/vinos.json",
+      "img": "imagenes/vinos.png"
     },
     {
       "title": "Platos",
@@ -55,11 +59,13 @@
           "title": "Sandwiches",
           "file": "data/sandwiches.json"
         }
-      ]
+      ],
+      "img": "imagenes/platos.png"
     },
     {
       "title": "Postres",
-      "file": "data/postres.json"
+      "file": "data/postres.json",
+      "img": "imagenes/postres.png"
     }
   ]
 }

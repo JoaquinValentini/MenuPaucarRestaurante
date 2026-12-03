@@ -207,14 +207,111 @@ function renderError(container) {
 
 /* ---------- Carga desde el manifest (categorías + subcategorías) ---------- */
 
-async function loadFromManifest(container, renderedFiles) {
+async function loadManifest() {
   log('>>> Cargando manifest:', CATEGORIES_MANIFEST);
-
-  let manifest;
   try {
-    manifest = await fetchJSON(localizePath(CATEGORIES_MANIFEST));
+    const manifest = await fetchJSON(localizePath(CATEGORIES_MANIFEST));
+    return manifest.categories || manifest || [];
   } catch (err) {
     console.warn('No se pudo leer el manifest', err);
+    return null;
+  }
+}
+
+// Map of data file -> manifest entry, used to hide deleted and rename edited categories.
+function manifestEntries(categories) {
+  const map = new Map();
+  for (const cat of categories) {
+    if (cat.file) map.set(cat.file, cat);
+    for (const sub of cat.subcategories || []) if (sub.file) map.set(sub.file, sub);
+  }
+  return map;
+}
+
+function createSubcategorySection(titleText) {
+  const section = document.createElement('section');
+  section.className = 'subcat';
+  const sep = document.createElement('div');
+  sep.className = 'section-separator';
+  const h = document.createElement('h2');
+  h.className = 'separator-title';
+  h.textContent = titleText || '';
+  sep.appendChild(h);
+  section.appendChild(sep);
+  const grid = document.createElement('div');
+  grid.className = 'product-grid';
+  section.appendChild(grid);
+  return { section, grid };
+}
+
+// Banner and phone number edited from the admin panel (data/site.json).
+async function applySiteInfo() {
+  try {
+    const site = await fetchJSON(`${DATA_ROOT}data/site.json`);
+    if (site.banner) {
+      document.querySelectorAll('[data-site="banner"]').forEach(img => { img.src = encodeURI(site.banner); });
+    }
+    const digits = String(site.phone || '').replace(/\D/g, '');
+    if (!digits) return;
+    document.querySelectorAll('[data-site="phone-link"]').forEach(a => {
+      a.textContent = site.phone;
+      a.href = `tel:+${digits}`;
+    });
+    document.querySelectorAll('[data-site="whatsapp"]').forEach(a => { a.href = `https://wa.me/c/${digits}`; });
+  } catch (err) {
+    console.warn('Datos del restaurante no disponibles; se mantienen los del HTML', err);
+  }
+}
+
+// Category cover images edited from the admin panel (manifest "img").
+function applyCategoryImages(categories, layout) {
+  if (!categories) return;
+  for (const cat of categories) {
+    if (!cat.img) continue;
+    const files = cat.file ? [cat.file] : (cat.subcategories || []).map(sub => sub.file);
+    const section = files.map(file => layout.top.get(file)).find(Boolean);
+    if (!section) continue;
+    let img = section.querySelector('.card-img');
+    if (!img) {
+      // Categories created from the panel have no cover in index.html yet.
+      const figure = document.createElement('figure');
+      figure.className = 'card-media';
+      img = document.createElement('img');
+      img.className = 'card-img';
+      img.alt = `${cat.title || 'Categoría'} - imagen representativa`;
+      figure.appendChild(img);
+      section.prepend(figure);
+    }
+    img.src = encodeURI(cat.img);
+  }
+}
+
+// Move sections, subcategories and nav tabs so they follow the manifest order set in the admin panel.
+function applyManifestOrder(categories, layout) {
+  if (!categories) return;
+  const root = document.querySelector('main .container') || document.getElementById('grid-container');
+  const tabList = document.querySelector('.nav-tabs');
+  for (const cat of categories) {
+    const subs = cat.subcategories || [];
+    for (const sub of subs) {
+      const el = layout.sub.get(sub.file);
+      if (el && el.parentElement) el.parentElement.appendChild(el);
+    }
+    const files = cat.file ? [cat.file] : subs.map(sub => sub.file);
+    const section = files.map(file => layout.top.get(file)).find(Boolean);
+    if (!section || !root) continue;
+    root.appendChild(section);
+    if (tabList && section.id) {
+      const tab = Array.from(tabList.querySelectorAll('.nav-tab'))
+        .find(t => t.getAttribute('data-target') === section.id);
+      const li = tab && tab.closest('li');
+      if (li) tabList.appendChild(li);
+    }
+  }
+}
+
+async function loadFromManifest(container, renderedFiles, categories, layout) {
+  if (!categories) {
     renderError(container);
     // Fallback legacy grid
     try {
@@ -226,7 +323,6 @@ async function loadFromManifest(container, renderedFiles) {
     return;
   }
 
-  const categories = manifest.categories || manifest || []; // por si accidentalmente guardaste un array
   log('>>> categories:', categories.map(c => ({
     title: c.title,
     file: c.file,
@@ -243,6 +339,7 @@ async function loadFromManifest(container, renderedFiles) {
     // 1) Categoría simple (un solo file)
     if (cat.file) {
       const { section, grid } = createSectionWithSeparator(cat.title || 'Categoría');
+      layout.top.set(cat.file, section);
       try {
         const items = await fetchJSON(localizePath(cat.file));
         renderProductsIntoGrid(grid, items);
@@ -259,9 +356,13 @@ async function loadFromManifest(container, renderedFiles) {
 
     // 2) Categoría con subcategorías (caso "Platos")
     if (Array.isArray(cat.subcategories) && cat.subcategories.length) {
-      // Sección padre con separador de categoría
-      const parent = document.createElement('section');
-      const hCat = document.createElement('h2');
+      // New subcategories join the group's existing slot in index.html when there is one.
+      const anchor = cat.subcategories.find(sub => renderedFiles.has(sub.file));
+      const anchorEl = anchor && Array.from(document.querySelectorAll('[data-products]'))
+        .find(el => el.getAttribute('data-products') === anchor.file);
+      const host = anchorEl ? anchorEl.parentElement : null;
+      const parent = host || createSectionWithSeparator(cat.title || 'Categoría').section;
+      let added = false;
 
       for (const sub of cat.subcategories) {
         // Evita duplicado si la subcat ya se pintó por placeholder
@@ -270,29 +371,25 @@ async function loadFromManifest(container, renderedFiles) {
           continue;
         }
 
-        // Título h3 por subcategoría
-        const hSub = document.createElement('h3');
-        hSub.textContent = sub.title || 'Subcategoría';
-        parent.appendChild(hSub);
-
-        // Grid por subcategoría
-        const subGrid = document.createElement('div');
-        subGrid.className = 'product-grid';
-        parent.appendChild(subGrid);
+        const { section, grid } = createSubcategorySection(sub.title || 'Subcategoría');
+        parent.appendChild(section);
+        layout.sub.set(sub.file, section);
+        layout.top.set(sub.file, (host && host.closest('.category-section')) || parent);
+        added = true;
 
         try {
           const items = await fetchJSON(localizePath(sub.file));
-          renderProductsIntoGrid(subGrid, items);
+          renderProductsIntoGrid(grid, items);
         } catch (err) {
           console.warn(`No se pudo cargar ${sub.file}`, err);
           const warn = document.createElement('div');
           warn.className = 'notice';
           warn.textContent = `No hay productos disponibles para "${sub.title}".`;
-          parent.appendChild(warn);
+          section.appendChild(warn);
         }
       }
 
-      container.appendChild(parent);
+      if (!host && added) container.appendChild(parent);
       continue;
     }
 
@@ -329,16 +426,39 @@ async function renderAll() {
 
   await ensureCardTemplate();
   await applyUITranslations();
+  await applySiteInfo();
   // 1) Procesar placeholders explícitos (respetar orden del HTML)
   const placeholders = Array.from(document.querySelectorAll('[data-products]'));
   const renderedFiles = new Set();
+  const categories = await loadManifest();
+  const entries = categories ? manifestEntries(categories) : null;
+  const isSpanish = detectLenguaje() === 'es';
+  const layout = { top: new Map(), sub: new Map() }; // data file -> DOM section, used for ordering
 
   for (const el of placeholders) {
     const file = el.getAttribute('data-products');
-    const title = el.getAttribute('data-title'); // <-- definir 'title' aquí
-    const localizedFile = localizePath(file);
-
     if (!file) continue;
+    const entry = entries && entries.get(file);
+
+    // Category deleted from the admin panel: hide its hardcoded slot.
+    if (entries && !entry) {
+      el.style.display = 'none';
+      continue;
+    }
+
+    // Category renamed from the admin panel (Spanish titles live in the manifest).
+    let title = el.getAttribute('data-title');
+    if (entry && isSpanish) {
+      if (title) title = entry.title;
+      else {
+        const heading = el.closest('.category-section')?.querySelector('.titulo-de-tarjeta');
+        if (heading) heading.textContent = entry.title;
+      }
+    }
+    const topSection = el.closest('.category-section');
+    if (topSection) layout.top.set(file, topSection);
+    if (el.classList.contains('subcat')) layout.sub.set(file, el);
+    const localizedFile = localizePath(file);
 
     // Limpia el placeholder y agrega su separador si corresponde
     el.innerHTML = '';
@@ -376,8 +496,20 @@ async function renderAll() {
     }
   }
 
+  // Hide sections (and their nav tabs) whose slots were all deleted.
+  document.querySelectorAll('.category-section').forEach(section => {
+    const slots = Array.from(section.querySelectorAll('[data-products]'));
+    if (!slots.length || !slots.every(slot => slot.style.display === 'none')) return;
+    section.style.display = 'none';
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      if (tab.getAttribute('data-target') === section.id) (tab.closest('li') || tab).style.display = 'none';
+    });
+  });
+
   // 2) Además, cargar el manifest para el resto (incluye "Platos" con subcategorías)
-  await loadFromManifest(container, renderedFiles);
+  await loadFromManifest(container, renderedFiles, categories, layout);
+  applyManifestOrder(categories, layout);
+  applyCategoryImages(categories, layout);
 }
 
 document.addEventListener('DOMContentLoaded', renderAll);

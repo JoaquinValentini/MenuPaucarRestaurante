@@ -1,27 +1,71 @@
-
 {
   "categories": [
-    {"title": "Desayunos",   "file": "data/desayunos.json" },
-    { "title": "Entradas", "file": "data/entradas.json" },
-    { "title": "Bebidas",  "file": "data/bebidas.json" },
-    { "title": "Vinos",    "file": "data/vinos.json" },
+    {
+      "title": "Desayunos",
+      "file": "data/desayunos.json",
+      "img": "imagenes/desayunos.png"
+    },
+    {
+      "title": "Entradas",
+      "file": "data/entradas.json",
+      "img": "imagenes/entradas.png"
+    },
+    {
+      "title": "Bebidas",
+      "file": "data/bebidas.json",
+      "img": "imagenes/bebidas.png"
+    },
+    {
+      "title": "Vinos",
+      "file": "data/vinos.json",
+      "img": "imagenes/vinos.png"
+    },
     {
       "title": "Platos",
       "subcategories": [
-        { "title": "Ensaladas",   "file": "data/ensaladas.json" },
-        { "title": "Wok",         "file": "data/wok.json" },
-        { "title": "Carnes",      "file": "data/carnes.json" },
-        { "title": "Guarnición",  "file": "data/guarnicion.json" },
-        { "title": "Milanesas",   "file": "data/milanesas.json" },
-        { "title": "Pastas",      "file": "data/pastas.json" },
-        { "title": "Otros",       "file": "data/otros.json" },
-        { "title": "Fajitas",     "file": "data/fajitas.json" },
-        { "title": "Sandwiches",  "file": "data/sandwiches.json" }
-      ]
+        {
+          "title": "Ensaladas",
+          "file": "data/ensaladas.json"
+        },
+        {
+          "title": "Wok",
+          "file": "data/wok.json"
+        },
+        {
+          "title": "Carnes",
+          "file": "data/carnes.json"
+        },
+        {
+          "title": "Guarnición",
+          "file": "data/guarnicion.json"
+        },
+        {
+          "title": "Milanesas",
+          "file": "data/milanesas.json"
+        },
+        {
+          "title": "Pastas",
+          "file": "data/pastas.json"
+        },
+        {
+          "title": "Otros",
+          "file": "data/otros.json"
+        },
+        {
+          "title": "Fajitas",
+          "file": "data/fajitas.json"
+        },
+        {
+          "title": "Sandwiches",
+          "file": "data/sandwiches.json"
+        }
+      ],
+      "img": "imagenes/platos.png"
     },
-    { "title": "Postres", "file": "data/postres.json" }
+    {
+      "title": "Postres",
+      "file": "data/postres.json",
+      "img": "imagenes/postres.png"
+    }
   ]
 }
-
-
-

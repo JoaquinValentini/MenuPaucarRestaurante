@@ -1,9 +1,18 @@
 """Publish only menu content using the computer's existing Git credentials."""
 import os
+import re
 import subprocess
 from pathlib import Path
 
 def publish(root, category_file, products):
+    paths=[category_file]
+    for product in products:
+        image=product.get('img','')
+        if image and (root/image).is_file() and image not in paths:
+            paths.append(image)
+    return publish_paths(root, paths, 'Actualizar carta: '+Path(category_file).stem)
+
+def publish_paths(root, paths, commit_message):
     committed = False
     commit_id = None
     env = {**os.environ, 'GIT_TERMINAL_PROMPT': '0', 'GCM_INTERACTIVE': 'Never'}
@@ -17,21 +26,18 @@ def publish(root, category_file, products):
             raise RuntimeError('Git no pudo completar la operación. Revisá la conexión y el acceso a GitHub desde VS Code y volvé a guardar.')
         return result.stdout.strip()
     def menu_path(path):
-        return (path.startswith('data/') and path.endswith('.json')) or path.startswith('imagenes/')
+        return ((path.startswith('data/') and path.endswith('.json')) or path.startswith('imagenes/')
+                or re.fullmatch(r'i18n/[a-z]{2}/data/categories\.json', path) is not None)
     try:
         if git('branch', '--show-current') != 'main':
             raise RuntimeError('La publicación requiere la rama main. Cambiala desde VS Code antes de reintentar.')
-        paths=[category_file]
-        for product in products:
-            image=product.get('img','')
-            if image and (root/image).is_file() and image not in paths:
-                paths.append(image)
+        # Skip paths that neither exist nor are tracked (e.g. a file created and deleted before any commit).
+        paths=[p for p in paths if (root/p).exists() or git('ls-files','--',p)]
         # Do not include unrelated staged files or credentials in the commit.
-        changed=git('status','--porcelain','--',*paths)
+        changed=git('status','--porcelain','--',*paths) if paths else ''
         if changed:
             git('add','--',*paths)
-            git('commit','--only','-m',
-                'Actualizar carta: '+Path(category_file).stem,'--',*paths)
+            git('commit','--only','-m',commit_message,'--',*paths)
         commit_id=git('rev-parse','--short','HEAD')
         committed=True
         # Create the local commit even when the connection to GitHub is unavailable.
