@@ -1,3 +1,37 @@
 {
-  "products": []
+  "products": [
+    {
+      "id": "4283f242-a78e-4c85-aa98-15645d2c1a1a",
+      "title": "Chaufa de Pollo ",
+      "desc": "Clásico arroz frito , con salsa soja",
+      "note": "",
+      "price": "",
+      "img": "imagenes/24228da8eb2239b177d3b26a3075d205.jpg",
+      "available": true,
+      "en": {},
+      "pt": {}
+    },
+    {
+      "id": "0297ece7-ba23-4c4c-a657-d8299aca8635",
+      "title": "Chaufa de Langostinos ",
+      "desc": "",
+      "note": "",
+      "price": "",
+      "img": "imagenes/d6aa8bf3581179aabc39854d1a754e41.jpg",
+      "available": true,
+      "en": {},
+      "pt": {}
+    },
+    {
+      "id": "6de99b4e-648e-47a3-8528-303c854651d8",
+      "title": "Chaufa de Lomo ",
+      "desc": "",
+      "note": "",
+      "price": "",
+      "img": "imagenes/f07bf026ba61d3ab22ac001b851c1259.jpg",
+      "available": true,
+      "en": {},
+      "pt": {}
+    }
+  ]
 }
