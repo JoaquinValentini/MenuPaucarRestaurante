@@ -58,6 +58,10 @@
         {
           "title": "Sandwiches",
           "file": "data/sandwiches.json"
+        },
+        {
+          "title": "Chaufas",
+          "file": "data/chaufas.json"
         }
       ],
       "img": "imagenes/platos.png"
