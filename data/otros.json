@@ -20,6 +20,28 @@
       "available": true
     },
     {
+      "id": "35fff2ca-2f37-4bfe-a9c9-ada9c1ad627f",
+      "title": "Tarta de Calabaza ",
+      "desc": "",
+      "note": "Guarnicion: Ensalada o Arroz",
+      "price": "",
+      "img": "imagenes/d00924d14dd5be1c93f4f547d17b21f3.jpg",
+      "available": true,
+      "en": {},
+      "pt": {}
+    },
+    {
+      "id": "a6a91b1a-02e8-44f6-83da-a1ddab89b9f5",
+      "title": "Tarta de Salmón ",
+      "desc": "",
+      "note": "Guarnición: Ensalada o Arroz ",
+      "price": "",
+      "img": "imagenes/3b60937b033f55eac03c3ae8a10ee06a.jpg",
+      "available": true,
+      "en": {},
+      "pt": {}
+    },
+    {
       "id": "tortilla de papa",
       "title": "Tortilla de papa",
       "desc": "",
@@ -58,45 +80,23 @@
       "available": true
     },
     {
-      "id": "b41d510a-b771-4443-b445-a80a7229de2a",
-      "title": "Chaufa de Pollo",
-      "desc": "",
-      "note": "",
-      "price": "",
-      "img": "imagenes/04582a8fd1d7fb4d1da7f4677a8414ec.jpg",
-      "available": true,
-      "en": {},
-      "pt": {}
-    },
-    {
-      "id": "35fff2ca-2f37-4bfe-a9c9-ada9c1ad627f",
-      "title": "Tarta de Calabaza ",
-      "desc": "",
-      "note": "Guarnicion: Ensalada o Arroz",
-      "price": "",
-      "img": "imagenes/d00924d14dd5be1c93f4f547d17b21f3.jpg",
-      "available": true,
-      "en": {},
-      "pt": {}
-    },
-    {
-      "id": "a6a91b1a-02e8-44f6-83da-a1ddab89b9f5",
-      "title": "Tarta de Salmón ",
-      "desc": "",
-      "note": "Guarnición: Ensalada o Arroz ",
-      "price": "",
-      "img": "imagenes/3b60937b033f55eac03c3ae8a10ee06a.jpg",
-      "available": true,
-      "en": {},
-      "pt": {}
-    },
-    {
       "id": "7d83e6f8-b949-4e22-8dce-a1e1904c6a3f",
       "title": "Tortilla de Verduras ",
       "desc": "",
       "note": "",
       "price": "",
       "img": "imagenes/d151125a7c4995aebfcc6ea3a0f1f4ef.jpg",
+      "available": true,
+      "en": {},
+      "pt": {}
+    },
+    {
+      "id": "b41d510a-b771-4443-b445-a80a7229de2a",
+      "title": "Chaufa de Pollo",
+      "desc": "",
+      "note": "",
+      "price": "",
+      "img": "imagenes/04582a8fd1d7fb4d1da7f4677a8414ec.jpg",
       "available": true,
       "en": {},
       "pt": {}
