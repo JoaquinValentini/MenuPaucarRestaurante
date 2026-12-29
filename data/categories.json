@@ -24,24 +24,28 @@
       "title": "Platos",
       "subcategories": [
         {
-          "title": "Ensaladas",
-          "file": "data/ensaladas.json"
+          "title": "Carnes",
+          "file": "data/carnes.json"
         },
         {
           "title": "Wok",
           "file": "data/wok.json"
         },
         {
-          "title": "Carnes",
-          "file": "data/carnes.json"
+          "title": "Milanesas",
+          "file": "data/milanesas.json"
+        },
+        {
+          "title": "Ensaladas",
+          "file": "data/ensaladas.json"
+        },
+        {
+          "title": "Fajitas",
+          "file": "data/fajitas.json"
         },
         {
           "title": "Guarnición",
           "file": "data/guarnicion.json"
-        },
-        {
-          "title": "Milanesas",
-          "file": "data/milanesas.json"
         },
         {
           "title": "Pastas",
@@ -50,10 +54,6 @@
         {
           "title": "Otros",
           "file": "data/otros.json"
-        },
-        {
-          "title": "Fajitas",
-          "file": "data/fajitas.json"
         },
         {
           "title": "Sandwiches",

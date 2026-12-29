@@ -24,24 +24,28 @@
       "title": "Dates",
       "subcategories": [
         {
-          "title": "Salads",
-          "file": "data/ensaladas.json"
+          "title": "Meat",
+          "file": "data/carnes.json"
         },
         {
           "title": "Wok",
           "file": "data/wok.json"
         },
         {
-          "title": "Meat",
-          "file": "data/carnes.json"
+          "title": "Milanesas",
+          "file": "data/milanesas.json"
+        },
+        {
+          "title": "Salads",
+          "file": "data/ensaladas.json"
+        },
+        {
+          "title": "Fajitas",
+          "file": "data/fajitas.json"
         },
         {
           "title": "Guarding",
           "file": "data/guarnicion.json"
-        },
-        {
-          "title": "Milanesas",
-          "file": "data/milanesas.json"
         },
         {
           "title": "Peas",
@@ -50,10 +54,6 @@
         {
           "title": "Other",
           "file": "data/otros.json"
-        },
-        {
-          "title": "Fajitas",
-          "file": "data/fajitas.json"
         },
         {
           "title": "Sandwiches",
