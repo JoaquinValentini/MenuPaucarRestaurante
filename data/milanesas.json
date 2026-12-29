@@ -20,6 +20,36 @@
       "available": true
     },
     {
+      "id": "milanesa de carne a la napolitana",
+      "title": "Milanesa de Peceto  a la Napolitana",
+      "desc": "",
+      "note": "incluye Guarnición ",
+      "img": "imagenes/milanesa de carne.png",
+      "price": "",
+      "en": {
+        "title": "Breaded Beef Cutlet Napolitana Style",
+        "desc": "",
+        "note": "INCLUDES SIDE DISH"
+      },
+      "pt": {
+        "title": "Milanesa de Carne à Napolitana",
+        "desc": "",
+        "note": "INCLUI ACOMPANHAMENTO"
+      },
+      "available": true
+    },
+    {
+      "id": "d3381a93-9c82-42a9-975f-fc0a3286db62",
+      "title": "Milanesa  de Peceto a la Fugazzeta ",
+      "desc": "",
+      "note": "Incluye Guarnición",
+      "price": "",
+      "img": "imagenes/312619365bb5d9bb11405385995eb484.jpg",
+      "available": true,
+      "en": {},
+      "pt": {}
+    },
+    {
       "id": "milanesa de pollo",
       "title": "Milanesa de pollo",
       "desc": "",
@@ -33,25 +63,6 @@
       },
       "pt": {
         "title": "Milanesa de Frango",
-        "desc": "",
-        "note": "INCLUI ACOMPANHAMENTO"
-      },
-      "available": true
-    },
-    {
-      "id": "milanesa de carne a la napolitana",
-      "title": "Milanesa de carne a la napolitana",
-      "desc": "",
-      "note": "incluye Guarnición ",
-      "img": "imagenes/milanesa de carne.png",
-      "price": "",
-      "en": {
-        "title": "Breaded Beef Cutlet Napolitana Style",
-        "desc": "",
-        "note": "INCLUDES SIDE DISH"
-      },
-      "pt": {
-        "title": "Milanesa de Carne à Napolitana",
         "desc": "",
         "note": "INCLUI ACOMPANHAMENTO"
       },
@@ -77,23 +88,23 @@
       "available": true
     },
     {
-      "id": "d3381a93-9c82-42a9-975f-fc0a3286db62",
-      "title": "Milanesa Fugazzeta ",
-      "desc": "",
-      "note": "Incluye Guarnición",
-      "price": "",
-      "img": "imagenes/312619365bb5d9bb11405385995eb484.jpg",
-      "available": true,
-      "en": {},
-      "pt": {}
-    },
-    {
       "id": "4cccea4f-b48a-4d4d-8fce-dbd6289d516d",
       "title": "Milanesa de pescado ",
       "desc": "",
       "note": "Incluye Guarnicion ",
       "price": "",
       "img": "imagenes/079e676d99b909fc29089c2914714eea.jpg",
+      "available": true,
+      "en": {},
+      "pt": {}
+    },
+    {
+      "id": "fa48a2b7-d2b5-4378-8376-1f3c682413fe",
+      "title": "Pechuga Grillada a la Fugazetta ",
+      "desc": "",
+      "note": "",
+      "price": "",
+      "img": "imagenes/72e3ab50f4dda84423cc04282c25c7ed.jpg",
       "available": true,
       "en": {},
       "pt": {}
